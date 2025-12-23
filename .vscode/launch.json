@@ -1,0 +1,27 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run books-graphql (uvicorn)",
+      "type": "python",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["app:app", "--reload", "--port", "8000"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Run MCP tool (uvicorn)",
+      "type": "python",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["mcp_tool.main:app", "--reload", "--port", "9000"],
+      "console": "integratedTerminal"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Run both servers",
+      "configurations": ["Run books-graphql (uvicorn)", "Run MCP tool (uvicorn)"]
+    }
+  ]
+}
